@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ru" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة MineArch - تحميلات ماينكرافت</title>
+    <title>MineArch - Minecraft Archive</title>
     
     <!-- Fonts -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.0.0/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -62,11 +65,9 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Tajawal', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* ===== BASE STYLES ===== */
         body {
             background-color: var(--bg-dark);
             background-image: 
@@ -82,6 +83,16 @@
             flex-direction: column;
             overflow-x: hidden;
             line-height: 1.6;
+        }
+
+        /* Arabic Font */
+        body[lang="ar"] {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Russian/English Font */
+        body[lang="ru"], body[lang="en"] {
+            font-family: 'Inter', 'Roboto', sans-serif;
         }
 
         /* Darker overlay for better readability */
@@ -208,6 +219,81 @@
             gap: 12px;
         }
 
+        /* Language Selector */
+        .language-selector {
+            position: relative;
+        }
+
+        .lang-btn {
+            background: var(--bg-card);
+            border: var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 10px 16px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-normal);
+            min-width: 110px;
+            justify-content: center;
+        }
+
+        .lang-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--bg-card);
+            border: var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 8px;
+            min-width: 140px;
+            box-shadow: var(--shadow-card);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition-normal);
+            z-index: 100;
+        }
+
+        .lang-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 0.9rem;
+        }
+
+        .lang-option:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .lang-option.active {
+            background: rgba(0, 242, 255, 0.15);
+            color: var(--primary);
+        }
+
+        .lang-flag {
+            font-size: 1.2rem;
+        }
+
         .search-box {
             position: relative;
             display: none;
@@ -228,6 +314,10 @@
             transition: var(--transition-normal);
         }
 
+        body[dir="rtl"] .search-box input {
+            padding: 10px 40px 10px 20px;
+        }
+
         .search-box input:focus {
             outline: none;
             border-color: var(--primary);
@@ -241,6 +331,11 @@
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
+        }
+
+        body[dir="rtl"] .search-box i {
+            right: auto;
+            left: 15px;
         }
 
         .theme-toggle {
@@ -346,6 +441,10 @@
             font-size: 0.7rem;
         }
 
+        body[dir="rtl"] .breadcrumb i.fa-chevron-left {
+            transform: rotate(180deg);
+        }
+
         /* ===== GRID & CARDS ===== */
         .grid {
             display: grid;
@@ -442,6 +541,11 @@
             letter-spacing: 0.5px;
         }
 
+        body[dir="rtl"] .card-badge {
+            left: auto;
+            right: 16px;
+        }
+
         /* Platform Badge */
         .platform-badge {
             display: inline-flex;
@@ -505,7 +609,7 @@
             font-size: 1.05rem;
         }
 
-        /* File Info Box - Without Size */
+        /* File Info Box */
         .file-info {
             background: rgba(0, 0, 0, 0.35);
             border-radius: var(--radius-md);
@@ -513,6 +617,10 @@
             margin: 24px 0;
             text-align: right;
             border: var(--border-card);
+        }
+
+        body[dir="ltr"] .file-info {
+            text-align: left;
         }
 
         .file-info-item {
@@ -629,7 +737,14 @@
         .btn-back:hover {
             background: var(--bg-card-hover);
             border-color: var(--primary);
+        }
+
+        body[dir="ltr"] .btn-back:hover {
             transform: translateX(-4px);
+        }
+
+        body[dir="rtl"] .btn-back:hover {
+            transform: translateX(4px);
         }
 
         .btn-primary {
@@ -742,6 +857,19 @@
         .toast.error { border-right: 4px solid #ff4757; }
         .toast.info { border-right: 4px solid var(--primary); }
 
+        body[dir="ltr"] .toast.success { 
+            border-right: none; 
+            border-left: 4px solid #00d68f; 
+        }
+        body[dir="ltr"] .toast.error { 
+            border-right: none; 
+            border-left: 4px solid #ff4757; 
+        }
+        body[dir="ltr"] .toast.info { 
+            border-right: none; 
+            border-left: 4px solid var(--primary); 
+        }
+
         .toast i {
             font-size: 1.2rem;
         }
@@ -768,30 +896,6 @@
         .toast-close:hover {
             color: var(--text-main);
             background: rgba(255,255,255,0.1);
-        }
-
-        /* ===== LOADING STATE ===== */
-        .loading {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 60px 20px;
-            color: var(--text-muted);
-        }
-
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid rgba(0, 242, 255, 0.2);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-bottom: 20px;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
         }
 
         /* ===== FOOTER ===== */
@@ -875,6 +979,15 @@
             .card {
                 padding: 24px 20px;
             }
+            
+            .lang-btn {
+                min-width: 50px;
+                padding: 10px 12px;
+            }
+            
+            .lang-btn span {
+                display: none;
+            }
         }
 
         @media (max-width: 480px) {
@@ -921,7 +1034,7 @@
         }
     </style>
 </head>
-<body>
+<body lang="ru" dir="ltr">
 
     <!-- Animated Background Particles -->
     <div class="particles" id="particles"></div>
@@ -934,16 +1047,40 @@
             </div>
             <div>
                 <div class="logo-text">MineArch</div>
-                <div class="logo-subtitle">Archive</div>
+                <div class="logo-subtitle" data-i18n="subtitle">Archive</div>
             </div>
         </a>
         
         <div class="header-actions">
             <div class="search-box">
                 <i class="fas fa-search"></i>
-                <input type="text" placeholder="ابحث عن لعبة..." id="searchInput" onkeyup="handleSearch()">
+                <input type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search..." id="searchInput" onkeyup="handleSearch()">
             </div>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="تبديل السمة">
+            
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <button class="lang-btn" onclick="toggleLangDropdown()">
+                    <span id="currentLangFlag">🇷🇺</span>
+                    <span id="currentLangText">Русский</span>
+                    <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-option active" onclick="changeLanguage('ru')" data-lang="ru">
+                        <span class="lang-flag">🇷🇺</span>
+                        <span>Русский</span>
+                    </div>
+                    <div class="lang-option" onclick="changeLanguage('en')" data-lang="en">
+                        <span class="lang-flag">🇬🇧</span>
+                        <span>English</span>
+                    </div>
+                    <div class="lang-option" onclick="changeLanguage('ar')" data-lang="ar">
+                        <span class="lang-flag">🇸🇦</span>
+                        <span>العربية</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
                 <i class="fas fa-moon" id="themeIcon"></i>
             </button>
         </div>
@@ -964,25 +1101,236 @@
                 <i class="fas fa-cube"></i> MineArch
             </div>
             <div class="footer-links">
-                <a href="#"><i class="fas fa-home"></i> الرئيسية</a>
-                <a href="#"><i class="fas fa-download"></i> التحميلات</a>
-                <a href="#"><i class="fas fa-question-circle"></i> المساعدة</a>
-                <a href="#"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="#" data-i18n="footer.home"><i class="fas fa-home"></i> Home</a>
+                <a href="#" data-i18n="footer.downloads"><i class="fas fa-download"></i> Downloads</a>
+                <a href="#" data-i18n="footer.help"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#" data-i18n="footer.privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
             </div>
-            <p class="footer-copyright">
-                &copy; 2026 MineArch. جميع الحقوق محفوظة.
+            <p class="footer-copyright" data-i18n="footer.copyright">
+                &copy; 2026 MineArch. All rights reserved.
             </p>
         </div>
     </footer>
 
     <script>
+        // ===== TRANSLATIONS =====
+        const translations = {
+            ru: {
+                subtitle: 'Архив',
+                searchPlaceholder: 'Поиск...',
+                pageTitle: 'Библиотека MineArch',
+                pageSubtitle: 'Выберите игру для загрузки и наслаждайтесь непревзойденным игровым опытом',
+                newBadge: 'Новое',
+                clickToDownload: 'Нажмите для загрузки',
+                platform: 'Платформа',
+                back: 'Назад',
+                backToLaunchers: 'Назад к лаунчерам',
+                home: 'Главная',
+                readyForDownload: 'Готов к безопасной и быстрой загрузке',
+                fileSize: 'Размер файла',
+                os: 'Операционная система',
+                fileType: 'Тип файла',
+                status: 'Статус',
+                available: '✓ Доступен',
+                secure: '✓ Безопасно и проверено',
+                downloadDirect: 'Прямая загрузка',
+                secureConnection: 'Защищенное соединение • Мы не собираем ваши личные данные',
+                note: 'Примечание: Вам может потребоваться программа для распаковки, такая как WinRAR или 7-Zip',
+                searchResults: 'Результаты поиска',
+                foundResults: 'Найдено результатов',
+                noResults: 'Результаты не найдены',
+                noResultsDesc: 'Попробуйте поискать с другими ключевыми словами или проверьте правописание',
+                backToHome: 'Вернуться на главную',
+                gameNotFound: 'Игра не найдена',
+                errorOccurred: 'Произошла ошибка, попробуйте снова',
+                downloadStarting: 'Загрузка начинается... 🚀',
+                downloadAutoStart: 'Загрузка начнется автоматически... ⬇️',
+                linkCopied: 'Ссылка скопирована в буфер обмена! 📋',
+                copyFailed: 'Не удалось скопировать ссылку',
+                unexpectedError: 'Произошла непредвиденная ошибка, обновите страницу',
+                linkInDevelopment: 'Эта ссылка в разработке 🔧',
+                lightModeSoon: 'Светлая тема скоро будет! 🌙',
+                darkModeEnabled: 'Темная тема активирована ✨',
+                footer: {
+                    home: '<i class="fas fa-home"></i> Главная',
+                    downloads: '<i class="fas fa-download"></i> Загрузки',
+                    help: '<i class="fas fa-question-circle"></i> Помощь',
+                    privacy: '<i class="fas fa-shield-alt"></i> Конфиденциальность',
+                    copyright: '&copy; 2026 MineArch. Все права защищены.'
+                }
+            },
+            en: {
+                subtitle: 'Archive',
+                searchPlaceholder: 'Search...',
+                pageTitle: 'MineArch Library',
+                pageSubtitle: 'Choose the game you want to download and enjoy an unparalleled gaming experience',
+                newBadge: 'New',
+                clickToDownload: 'Click to download',
+                platform: 'Platform',
+                back: 'Back',
+                backToLaunchers: 'Back to Launchers',
+                home: 'Home',
+                readyForDownload: 'Ready for safe and fast download',
+                fileSize: 'File Size',
+                os: 'Operating System',
+                fileType: 'File Type',
+                status: 'Status',
+                available: '✓ Available',
+                secure: '✓ Secure & Verified',
+                downloadDirect: 'Direct Download',
+                secureConnection: 'Encrypted & Secure Connection • We don\'t collect your personal data',
+                note: 'Note: You may need an extraction program like WinRAR or 7-Zip to open the file',
+                searchResults: 'Search Results',
+                foundResults: 'results found',
+                noResults: 'No results found',
+                noResultsDesc: 'Try searching with different keywords or check the spelling',
+                backToHome: 'Back to Home',
+                gameNotFound: 'Game not found',
+                errorOccurred: 'An error occurred, please try again',
+                downloadStarting: 'Download starting... 🚀',
+                downloadAutoStart: 'Download will start automatically... ⬇️',
+                linkCopied: 'Link copied to clipboard! 📋',
+                copyFailed: 'Failed to copy link',
+                unexpectedError: 'An unexpected error occurred, please refresh the page',
+                linkInDevelopment: 'This link is under development 🔧',
+                lightModeSoon: 'Light mode coming soon! 🌙',
+                darkModeEnabled: 'Dark mode enabled ✨',
+                footer: {
+                    home: '<i class="fas fa-home"></i> Home',
+                    downloads: '<i class="fas fa-download"></i> Downloads',
+                    help: '<i class="fas fa-question-circle"></i> Help',
+                    privacy: '<i class="fas fa-shield-alt"></i> Privacy',
+                    copyright: '&copy; 2026 MineArch. All rights reserved.'
+                }
+            },
+            ar: {
+                subtitle: 'الأرشيف',
+                searchPlaceholder: 'ابحث عن لعبة...',
+                pageTitle: 'مكتبة MineArch',
+                pageSubtitle: 'اختر اللعبة التي تريد تحميلها واستمتع بتجربة لعب لا مثيل لها',
+                newBadge: 'جديد',
+                clickToDownload: 'اضغط للتحميل',
+                platform: 'النظام',
+                back: 'رجوع',
+                backToLaunchers: 'رجوع للمشغلات',
+                home: 'الرئيسية',
+                readyForDownload: 'جاهز للتحميل الآمن والسريع',
+                fileSize: 'حجم الملف',
+                os: 'نظام التشغيل',
+                fileType: 'نوع الملف',
+                status: 'الحالة',
+                available: '✓ متاح',
+                secure: '✓ آمن ومفحوص',
+                downloadDirect: 'تحميل مباشر',
+                secureConnection: 'اتصال مشفر وآمن • لا نجمع بياناتك الشخصية',
+                note: 'ملاحظة: قد تحتاج إلى برنامج فك الضغط مثل WinRAR أو 7-Zip لفتح الملف',
+                searchResults: 'نتائج البحث',
+                foundResults: 'نتيجة لبحثك',
+                noResults: 'لم يتم العثور على نتائج',
+                noResultsDesc: 'جرب البحث بكلمات مختلفة أو تحقق من الإملاء',
+                backToHome: 'العودة للرئيسية',
+                gameNotFound: 'اللعبة غير موجودة',
+                errorOccurred: 'حدث خطأ، يرجى المحاولة مرة أخرى',
+                downloadStarting: 'جاري بدء التحميل... 🚀',
+                downloadAutoStart: 'سيبدأ التحميل تلقائيًا... ⬇️',
+                linkCopied: 'تم نسخ الرابط للحافظة! 📋',
+                copyFailed: 'فشل في نسخ الرابط',
+                unexpectedError: 'حدث خطأ غير متوقع، يرجى تحديث الصفحة',
+                linkInDevelopment: 'هذا الرابط قيد التطوير 🔧',
+                lightModeSoon: 'وضع الفتح قيد التطوير قريبًا! 🌙',
+                darkModeEnabled: 'تم تفعيل الوضع الليلي ✨',
+                footer: {
+                    home: '<i class="fas fa-home"></i> الرئيسية',
+                    downloads: '<i class="fas fa-download"></i> التحميلات',
+                    help: '<i class="fas fa-question-circle"></i> المساعدة',
+                    privacy: '<i class="fas fa-shield-alt"></i> الخصوصية',
+                    copyright: '&copy; 2026 MineArch. جميع الحقوق محفوظة.'
+                }
+            }
+        };
+
+        // Game descriptions translations
+        const gameDescriptions = {
+            ru: {
+                java: 'Оригинальная версия Minecraft с полной поддержкой модов и серверов',
+                dungeon: 'Экшен и приключения в стиле подземелий во вселенной Minecraft',
+                legend: 'Эпические военные стратегии в открытом мире Minecraft'
+            },
+            en: {
+                java: 'The original Minecraft version with full mod and server support',
+                dungeon: 'Action-adventure game with dungeon-crawler style in Minecraft universe',
+                legend: 'Epic war strategies in the open world of Minecraft'
+            },
+            ar: {
+                java: 'النسخة الأصلية من ماينكرافت مع دعم كامل للمودات والسيرفرات',
+                dungeon: 'لعبة أكشن ومغامرات بأسلوب الزنزانات في عالم ماينكرافت',
+                legend: 'استراتيجيات حربية ملحمية في عالم ماينكرافت المفتوح'
+            }
+        };
+
+        // Platform names translations
+        const platformNames = {
+            ru: {
+                'Windows': 'Windows',
+                'Mac': 'macOS',
+                'Linux': 'Linux',
+                'Debian/Ubuntu': 'Debian/Ubuntu',
+                'Arch': 'Arch',
+                'Android': 'Android'
+            },
+            en: {
+                'Windows': 'Windows',
+                'Mac': 'macOS',
+                'Linux': 'Linux',
+                'Debian/Ubuntu': 'Debian/Ubuntu',
+                'Arch': 'Arch',
+                'Android': 'Android'
+            },
+            ar: {
+                'Windows': 'ويندوز',
+                'Mac': 'ماك',
+                'Linux': 'لينكس',
+                'Debian/Ubuntu': 'ديبيان/أوبونتو',
+                'Arch': 'آرتش',
+                'Android': 'أندرويد'
+            }
+        };
+
+        // Launcher names translations
+        const launcherNames = {
+            ru: {
+                'MultiMC Launcher': 'MultiMC Launcher',
+                'UltimMC Launcher': 'UltimMC Launcher',
+                'Lunar Client': 'Lunar Client',
+                'Prism Launcher': 'Prism Launcher',
+                'TLauncher': 'TLauncher',
+                'Pojav Launcher': 'Pojav Launcher'
+            },
+            en: {
+                'MultiMC Launcher': 'MultiMC Launcher',
+                'UltimMC Launcher': 'UltimMC Launcher',
+                'Lunar Client': 'Lunar Client',
+                'Prism Launcher': 'Prism Launcher',
+                'TLauncher': 'TLauncher',
+                'Pojav Launcher': 'Pojav Launcher'
+            },
+            ar: {
+                'MultiMC Launcher': 'MultiMC Launcher',
+                'UltimMC Launcher': 'UltimMC Launcher',
+                'Lunar Client': 'Lunar Client',
+                'Prism Launcher': 'Prism Launcher',
+                'TLauncher': 'TLauncher',
+                'Pojav Launcher': 'Pojav Launcher'
+            }
+        };
+
         // ===== DATA STRUCTURE =====
         const gamesData = {
             java: {
                 id: 'java',
                 title: 'Minecraft Java Edition',
                 icon: 'fa-java',
-                description: 'النسخة الأصلية من ماينكرافت مع دعم كامل للمودات والسيرفرات',
+                description: '',
                 hasPlayers: true,
                 players: [
                     { id: 'p1', name: 'MultiMC Launcher', version: 'Windows', link: 'https://files.multimc.org/downloads/mmc-develop-win32.zip' },
@@ -1007,7 +1355,7 @@
                 id: 'dungeon',
                 title: 'Minecraft Dungeons',
                 icon: 'fa-dungeon',
-                description: 'لعبة أكشن ومغامرات بأسلوب الزنزانات في عالم ماينكرافت',
+                description: '',
                 hasPlayers: false,
                 link: 'https://download1587.mediafire.com/2ywxvfsmj1egrAnkvS9rwFIARsUCVq2kJh3lnVs-LlEXShFEspxA-lQjWU1NT0_Ur0mRMq_lRV2iTxPSjgezW5FijrWNqgMOc4_KGg9crF53imNu5pvV9FUgt84AERCsRTRvOLKllCrlKQtOm0cYh82PZHnW17JOpYoz9fya3EoH7g/ch9lxhtxoi3nz1v/MinecraftD.rar'
             },
@@ -1015,7 +1363,7 @@
                 id: 'legend',
                 title: 'Minecraft Legends',
                 icon: 'fa-dragon',
-                description: 'استراتيجيات حربية ملحمية في عالم ماينكرافت المفتوح',
+                description: '',
                 hasPlayers: false,
                 link: '#'
             }
@@ -1027,16 +1375,109 @@
         const toastContainer = document.getElementById('toastContainer');
         let currentTheme = 'dark';
         let particles = [];
+        let currentLang = 'ru'; // Default language is Russian
 
         // ===== INITIALIZATION =====
         document.addEventListener('DOMContentLoaded', () => {
+            // Load saved language from localStorage
+            const savedLang = localStorage.getItem('minearch_lang');
+            if (savedLang && translations[savedLang]) {
+                currentLang = savedLang;
+            }
+            
             createParticles();
             renderHome();
             setupScrollListener();
             setupIntersectionObserver();
+            updateLanguageUI();
             
             for(let i = 0; i < 15; i++) {
                 createParticle();
+            }
+        });
+
+        // ===== LANGUAGE FUNCTIONS =====
+        function t(key) {
+            const keys = key.split('.');
+            let value = translations[currentLang];
+            for (const k of keys) {
+                value = value[k];
+            }
+            return value || key;
+        }
+
+        function changeLanguage(lang) {
+            if (!translations[lang]) return;
+            
+            currentLang = lang;
+            localStorage.setItem('minearch_lang', lang);
+            
+            // Update direction and lang attribute
+            if (lang === 'ar') {
+                document.body.setAttribute('dir', 'rtl');
+                document.body.setAttribute('lang', 'ar');
+            } else {
+                document.body.setAttribute('dir', 'ltr');
+                document.body.setAttribute('lang', lang);
+            }
+            
+            updateLanguageUI();
+            renderHome();
+            
+            // Close dropdown
+            document.getElementById('langDropdown').classList.remove('active');
+            
+            // Show notification
+            showToast(lang === 'ar' ? 'تم تغيير اللغة إلى العربية' : lang === 'ru' ? 'Язык изменен на русский' : 'Language changed to English', 'success');
+        }
+
+        function updateLanguageUI() {
+            // Update language button
+            const langNames = {
+                ru: 'Русский',
+                en: 'English',
+                ar: 'العربية'
+            };
+            
+            const langFlags = {
+                ru: '🇷🇺',
+                en: '🇬🇧',
+                ar: '🇸🇦'
+            };
+            
+            document.getElementById('currentLangFlag').textContent = langFlags[currentLang];
+            document.getElementById('currentLangText').textContent = langNames[currentLang];
+            
+            // Update dropdown active state
+            document.querySelectorAll('.lang-option').forEach(option => {
+                if (option.dataset.lang === currentLang) {
+                    option.classList.add('active');
+                } else {
+                    option.classList.remove('active');
+                }
+            });
+            
+            // Update static text elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                el.innerHTML = t(key);
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                el.placeholder = t(key);
+            });
+        }
+
+        function toggleLangDropdown() {
+            document.getElementById('langDropdown').classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.language-selector')) {
+                document.getElementById('langDropdown').classList.remove('active');
             }
         });
 
@@ -1132,11 +1573,11 @@
         function toggleTheme() {
             const themeIcon = document.getElementById('themeIcon');
             if (currentTheme === 'dark') {
-                showToast('وضع الفتح قيد التطوير قريبًا! 🌙', 'info');
+                showToast(t('lightModeSoon'), 'info');
             } else {
                 currentTheme = 'dark';
                 themeIcon.className = 'fas fa-moon';
-                showToast('تم تفعيل الوضع الليلي ✨', 'success');
+                showToast(t('darkModeEnabled'), 'success');
             }
         }
 
@@ -1151,7 +1592,7 @@
             
             const filteredGames = Object.values(gamesData).filter(game => 
                 game.title.toLowerCase().includes(query) || 
-                game.description.toLowerCase().includes(query)
+                gameDescriptions[currentLang][game.id].toLowerCase().includes(query)
             );
             
             if (filteredGames.length === 0) {
@@ -1165,8 +1606,8 @@
         function renderHome() {
             let html = `
                 <div class="page-header">
-                    <h1 class="page-title">مكتبة MineArch</h1>
-                    <p class="page-subtitle">اختر اللعبة التي تريد تحميلها واستمتع بتجربة لعب لا مثيل لها</p>
+                    <h1 class="page-title">${t('pageTitle')}</h1>
+                    <p class="page-subtitle">${t('pageSubtitle')}</p>
                 </div>
                 <div class="grid">
             `;
@@ -1175,12 +1616,12 @@
                 const game = gamesData[key];
                 html += `
                     <div class="card animate-on-scroll" onclick="handleGameClick('${game.id}')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')handleGameClick('${game.id}')">
-                        <span class="card-badge">جديد</span>
+                        <span class="card-badge">${t('newBadge')}</span>
                         <div class="card-icon">
                             <i class="fas ${game.icon}"></i>
                         </div>
                         <h3>${game.title}</h3>
-                        <p>${game.description || 'اكتشف عالمًا جديدًا من المغامرات'}</p>
+                        <p>${gameDescriptions[currentLang][game.id]}</p>
                     </div>
                 `;
             }
@@ -1193,13 +1634,13 @@
         function renderSearchResults(games, query) {
             let html = `
                 <div class="breadcrumb">
-                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> ${t('home')}</a>
                     <i class="fas fa-chevron-left"></i>
-                    <span>نتائج البحث: "${query}"</span>
+                    <span>${t('searchResults')}: "${query}"</span>
                 </div>
                 <div class="page-header">
-                    <h2 class="page-title">نتائج البحث</h2>
-                    <p class="page-subtitle">تم العثور على ${games.length} نتيجة لبحثك</p>
+                    <h2 class="page-title">${t('searchResults')}</h2>
+                    <p class="page-subtitle">${games.length} ${t('foundResults')}</p>
                 </div>
                 <div class="grid">
             `;
@@ -1211,7 +1652,7 @@
                             <i class="fas ${game.icon}"></i>
                         </div>
                         <h3>${game.title}</h3>
-                        <p>${game.description}</p>
+                        <p>${gameDescriptions[currentLang][game.id]}</p>
                     </div>
                 `;
             });
@@ -1224,20 +1665,20 @@
         function renderNoResults(query) {
             app.innerHTML = `
                 <div class="breadcrumb">
-                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> ${t('home')}</a>
                     <i class="fas fa-chevron-left"></i>
-                    <span>نتائج البحث</span>
+                    <span>${t('searchResults')}</span>
                 </div>
                 <div style="text-align: center; padding: 60px 20px;">
                     <div style="font-size: 4rem; margin-bottom: 20px; color: var(--text-disabled);">
                         <i class="fas fa-search"></i>
                     </div>
-                    <h3 style="font-size: 1.5rem; margin-bottom: 12px;">لم يتم العثور على نتائج</h3>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 12px;">${t('noResults')}</h3>
                     <p style="color: var(--text-muted); margin-bottom: 24px;">
-                        جرب البحث بكلمات مختلفة أو تحقق من الإملاء
+                        ${t('noResultsDesc')}
                     </p>
                     <button class="btn btn-back" onclick="renderHome()">
-                        <i class="fas fa-arrow-right"></i> العودة للرئيسية
+                        <i class="fas fa-arrow-${currentLang === 'ar' ? 'right' : 'left'}"></i> ${t('backToHome')}
                     </button>
                 </div>
             `;
@@ -1247,29 +1688,32 @@
             const game = gamesData[gameId];
             let html = `
                 <div class="breadcrumb">
-                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> ${t('home')}</a>
                     <i class="fas fa-chevron-left"></i>
                     <span>${game.title}</span>
                 </div>
                 <div class="page-header">
                     <h2 class="page-title">${game.title}</h2>
-                    <p class="page-subtitle">${game.description}</p>
+                    <p class="page-subtitle">${gameDescriptions[currentLang][game.id]}</p>
                 </div>
                 <div class="grid">
             `;
 
             game.players.forEach(player => {
+                const platformText = platformNames[currentLang][player.version] || player.version;
+                const launcherText = launcherNames[currentLang][player.name] || player.name;
+                
                 html += `
                     <div class="card animate-on-scroll" onclick="openDownloadPage('${gameId}', '${player.id}')" role="button" tabindex="0">
                         <div class="card-icon" style="font-size: 1.8rem;">
                             <i class="fas fa-download"></i>
                         </div>
-                        <h3>${player.name}</h3>
+                        <h3>${launcherText}</h3>
                         <span class="platform-badge">
-                            <i class="fas fa-desktop"></i> ${player.version}
+                            <i class="fas fa-desktop"></i> ${platformText}
                         </span>
                         <p style="margin-top: 12px; color: var(--secondary); font-weight: 500;">
-                            اضغط للتحميل <i class="fas fa-arrow-left"></i>
+                            ${t('clickToDownload')} <i class="fas fa-arrow-${currentLang === 'ar' ? 'left' : 'right'}"></i>
                         </p>
                     </div>
                 `;
@@ -1284,7 +1728,7 @@
             const game = gamesData[gameId];
             let html = `
                 <div class="breadcrumb">
-                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> ${t('home')}</a>
                     <i class="fas fa-chevron-left"></i>
                     <span>${game.title}</span>
                 </div>
@@ -1293,30 +1737,26 @@
                         <i class="fas ${game.icon}"></i>
                     </div>
                     <h2 class="download-title">${game.title}</h2>
-                    <p class="download-desc">${game.description}</p>
+                    <p class="download-desc">${gameDescriptions[currentLang][game.id]}</p>
                     
                     <div class="file-info">
                         <div class="file-info-item">
-                            <span class="file-info-label">نظام التشغيل</span>
+                            <span class="file-info-label">${t('os')}</span>
                             <span class="file-info-value">Windows 10/11</span>
                         </div>
                         <div class="file-info-item">
-                            <span class="file-info-label">آخر تحديث</span>
-                            <span class="file-info-value">فبراير 2026</span>
-                        </div>
-                        <div class="file-info-item">
-                            <span class="file-info-label">الحالة</span>
-                            <span class="file-info-value" style="color: #00d68f;">✓ متاح</span>
+                            <span class="file-info-label">${t('status')}</span>
+                            <span class="file-info-value" style="color: #00d68f;">${t('available')}</span>
                         </div>
                     </div>
 
-                    <a href="${game.link}" class="download-btn" target="_blank" rel="noopener noreferrer" onclick="showToast('جاري بدء التحميل... 🚀', 'success')">
-                        <i class="fas fa-cloud-download-alt"></i> تحميل مباشر
+                    <a href="${game.link}" class="download-btn" target="_blank" rel="noopener noreferrer" onclick="showToast(t('downloadStarting'), 'success')">
+                        <i class="fas fa-cloud-download-alt"></i> ${t('downloadDirect')}
                     </a>
                     
                     <div class="security-badge">
                         <i class="fas fa-shield-alt"></i>
-                        <span>ملف آمن ومفحوص - خالٍ من الفيروسات</span>
+                        <span>${t('secure')}</span>
                     </div>
                 </div>
             `;
@@ -1328,52 +1768,56 @@
             const player = game.players.find(p => p.id === playerId);
             
             if (!player) {
-                showToast('حدث خطأ، يرجى المحاولة مرة أخرى', 'error');
+                showToast(t('errorOccurred'), 'error');
                 return;
             }
 
+            const platformText = platformNames[currentLang][player.version] || player.version;
+            const launcherText = launcherNames[currentLang][player.name] || player.name;
+            const fileType = player.link.includes('.exe') ? 'EXE' : player.link.includes('.zip') ? 'ZIP' : 'RAR';
+
             let html = `
                 <div class="breadcrumb">
-                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="#" onclick="renderHome(); return false;"><i class="fas fa-home"></i> ${t('home')}</a>
                     <i class="fas fa-chevron-left"></i>
                     <a href="#" onclick="renderPlayers('${gameId}'); return false;">${game.title}</a>
                     <i class="fas fa-chevron-left"></i>
-                    <span>${player.name}</span>
+                    <span>${launcherText}</span>
                 </div>
                 <div class="download-container">
                     <div class="download-icon">
                         <i class="fas fa-file-archive"></i>
                     </div>
-                    <h2 class="download-title">${player.name}</h2>
-                    <p class="download-desc">الروابط مرفوعة من استضافات ميديا فاير واستضافات المطورين الرسميين</p>
+                    <h2 class="download-title">${launcherText}</h2>
+                    <p class="download-desc">${t('readyForDownload')}</p>
                     
                     <div class="file-info">
                         <div class="file-info-item">
-                            <span class="file-info-label"><i class="fas fa-microchip"></i> النظام</span>
-                            <span class="file-info-value">${player.version}</span>
+                            <span class="file-info-label"><i class="fas fa-microchip"></i> ${t('os')}</span>
+                            <span class="file-info-value">${platformText}</span>
                         </div>
                         <div class="file-info-item">
-                            <span class="file-info-label"><i class="fas fa-file-alt"></i> نوع الملف</span>
-                            <span class="file-info-value">${player.link.includes('.exe') ? 'EXE' : player.link.includes('.zip') ? 'ZIP' : 'RAR'}</span>
+                            <span class="file-info-label"><i class="fas fa-file-alt"></i> ${t('fileType')}</span>
+                            <span class="file-info-value">${fileType}</span>
                         </div>
                         <div class="file-info-item">
-                            <span class="file-info-label"><i class="fas fa-shield-check"></i> الحالة</span>
-                            <span class="file-info-value" style="color: #00d68f;">✓ آمن ومفحوص</span>
+                            <span class="file-info-label"><i class="fas fa-shield-check"></i> ${t('status')}</span>
+                            <span class="file-info-value" style="color: #00d68f;">${t('secure')}</span>
                         </div>
                     </div>
 
-                    <a href="${player.link}" class="download-btn" target="_blank" rel="noopener noreferrer" onclick="showToast('سيبدأ التحميل تلقائيًا... ⬇️', 'success', 2000)">
-                        <i class="fas fa-download"></i> تحميل مباشر
+                    <a href="${player.link}" class="download-btn" target="_blank" rel="noopener noreferrer" onclick="showToast(t('downloadAutoStart'), 'success', 2000)">
+                        <i class="fas fa-download"></i> ${t('downloadDirect')}
                     </a>
                     
                     <div class="security-badge">
                         <i class="fas fa-lock"></i>
-                        <span>اتصال مشفر وآمن • لا نجمع بياناتك الشخصية</span>
+                        <span>${t('secureConnection')}</span>
                     </div>
                     
                     <p style="margin-top: 24px; font-size: 0.85rem; color: var(--text-disabled);">
                         <i class="fas fa-info-circle"></i> 
-                        ملاحظة: قد تحتاج إلى برنامج فك الضغط مثل WinRAR أو 7-Zip لفتح الملف
+                        ${t('note')}
                     </p>
                 </div>
             `;
@@ -1384,7 +1828,7 @@
         function handleGameClick(gameId) {
             const game = gamesData[gameId];
             if (!game) {
-                showToast('اللعبة غير موجودة', 'error');
+                showToast(t('gameNotFound'), 'error');
                 return;
             }
             
@@ -1415,14 +1859,14 @@
         // ===== ERROR HANDLING =====
         window.addEventListener('error', (e) => {
             console.error('Application error:', e);
-            showToast('حدث خطأ غير متوقع، يرجى تحديث الصفحة', 'error');
+            showToast(t('unexpectedError'), 'error');
         });
 
         document.addEventListener('click', (e) => {
             const link = e.target.closest('a[href="#"]');
             if (link) {
                 e.preventDefault();
-                showToast('هذا الرابط قيد التطوير 🔧', 'info');
+                showToast(t('linkInDevelopment'), 'info');
             }
         });
     </script>
